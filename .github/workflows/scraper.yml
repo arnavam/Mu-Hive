@@ -7,7 +7,8 @@ on:
 
 jobs:
   run-scraper:
-    runs-on: ubuntu-latest
+    # ubuntu-latest moved to 26.04, which Playwright 1.58 does not support yet.
+    runs-on: ubuntu-24.04
 
     env:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
@@ -67,5 +68,17 @@ jobs:
           print("All environment variables are set ✅")
           EOF
 
+      - name: Check database connectivity
+        run: |
+          uv run python - <<EOF
+          import os
+          import psycopg2
+          psycopg2.connect(os.environ["DATABASE_URL"], connect_timeout=10).close()
+          print("Database reachable ✅")
+          EOF
+
       - name: Run scraper
         run: uv run python main.py
+
+      - name: Export results for the web UI
+        run: uv run python -m scripts.export_web
