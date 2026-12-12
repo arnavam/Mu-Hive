@@ -1,0 +1,66 @@
+from types import SimpleNamespace
+
+from scripts import export_web
+
+
+class FakeCursor:
+    def __init__(self, results):
+        self.results = iter(results)
+        self.current = []
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def execute(self, *_args, **_kwargs):
+        self.current = next(self.results)
+
+    def fetchall(self):
+        return self.current
+
+
+class FakeConnection:
+    def __init__(self, results):
+        self.results = results
+
+    def get_cursor(self, factory=None):
+        return FakeCursor(self.results)
+
+
+def test_export_groups_events_and_news_by_interest_group(tmp_path, monkeypatch):
+    igs = [
+        SimpleNamespace(id="ai", name="AI", description="AI desc"),
+        SimpleNamespace(id="web", name="Web Development", description="Web desc"),
+    ]
+    monkeypatch.setattr(export_web.registry, "all_active", lambda: igs)
+    monkeypatch.setattr(
+        export_web,
+        "db_conn",
+        FakeConnection(
+            [
+                [
+                    {"id": 1, "title": "Both", "summary": "<b>Both</b> &amp; more", "ig": "AI", "category": "Hackathons", "apply_link": "u1"},
+                    {"id": 2, "title": "A story", "ig": "Web Development", "category": "News", "apply_link": "u2"},
+                    {"id": 3, "title": "Old", "ig": "AI", "category": "Hackathons", "apply_link": "u3", "deadline": "2020-01-01T00:00:00+05:30"},
+                ],
+                [
+                    {"event_id": 1, "ig_name": "AI"},
+                    {"event_id": 1, "ig_name": "Web Development"},
+                    {"event_id": 2, "ig_name": "Web Development"},
+                    {"event_id": 3, "ig_name": "AI"},
+                ],
+                [{"url": "u2", "source": "Example"}],
+            ]
+        ),
+    )
+
+    payload = export_web.export(tmp_path / "data.json")
+
+    groups = {g["name"]: g for g in payload["interest_groups"]}
+    assert [e["title"] for e in groups["AI"]["events"]] == ["Both"]
+    assert groups["AI"]["events"][0]["summary"] == "Both & more"
+    assert [e["title"] for e in groups["Web Development"]["events"]] == ["Both"]
+    assert [n["source"] for n in groups["Web Development"]["news"]] == ["Example"]
+    assert (tmp_path / "data.json").exists()

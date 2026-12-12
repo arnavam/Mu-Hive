@@ -7,7 +7,8 @@ on:
 
 jobs:
   run-scraper:
-    runs-on: ubuntu-latest
+    # ubuntu-latest moved to 26.04, which Playwright 1.58 does not support yet.
+    runs-on: ubuntu-24.04
 
     env:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
@@ -67,5 +68,61 @@ jobs:
           print("All environment variables are set ✅")
           EOF
 
+      - name: Check database connectivity
+        run: |
+          uv run python - <<EOF
+          import os
+          import psycopg2
+          psycopg2.connect(os.environ["DATABASE_URL"], connect_timeout=10).close()
+          print("Database reachable ✅")
+          EOF
+
       - name: Run scraper
         run: uv run python main.py
+
+      - name: Export results for the web UI
+        run: uv run python -m scripts.export_web
+
+      - name: Upload web UI
+        uses: actions/upload-artifact@v4
+        with:
+          name: web
+          path: web
+
+  deploy-web:
+    needs: run-scraper
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check GitHub Pages is enabled
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/pages" >/dev/null 2>&1; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::GitHub Pages is not enabled; skipping deploy."
+          fi
+
+      - if: steps.pages.outputs.enabled == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: web
+          path: web
+
+      - if: steps.pages.outputs.enabled == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+
+      - if: steps.pages.outputs.enabled == 'true'
+        id: deployment
+        uses: actions/deploy-pages@v4
