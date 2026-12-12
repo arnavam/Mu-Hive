@@ -21,7 +21,7 @@
     statUpdatedNote: $("statUpdatedNote"),
   };
 
-  const categoryButtons = [...document.querySelectorAll("[data-category]")];
+  const categoryButtons = [...document.querySelectorAll(".segment[data-category]")];
   const state = { query: "", category: "all", group: "all", ready: false };
 
   const dateFmt = new Intl.DateTimeFormat(undefined, {
@@ -457,6 +457,13 @@
     els.error.hidden = false;
     els.errorDetail.textContent = `The digest could not be fetched (${error.message || "unknown error"}).`;
     els.status.textContent = "Digest unavailable.";
+
+    els.statGroups.textContent = "—";
+    els.statEvents.textContent = "—";
+    els.statNews.textContent = "—";
+    els.statUpdated.textContent = "—";
+    els.statUpdatedNote.textContent = "Last updated";
+    els.statUpdated.removeAttribute("title");
   }
 
   async function load() {
