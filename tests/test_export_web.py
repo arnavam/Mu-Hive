@@ -41,13 +41,15 @@ def test_export_groups_events_and_news_by_interest_group(tmp_path, monkeypatch):
         FakeConnection(
             [
                 [
-                    {"id": 1, "title": "Both", "ig": "AI", "category": "Hackathons", "apply_link": "u1"},
+                    {"id": 1, "title": "Both", "summary": "<b>Both</b> &amp; more", "ig": "AI", "category": "Hackathons", "apply_link": "u1"},
                     {"id": 2, "title": "A story", "ig": "Web Development", "category": "News", "apply_link": "u2"},
+                    {"id": 3, "title": "Old", "ig": "AI", "category": "Hackathons", "apply_link": "u3", "deadline": "2020-01-01T00:00:00+05:30"},
                 ],
                 [
                     {"event_id": 1, "ig_name": "AI"},
                     {"event_id": 1, "ig_name": "Web Development"},
                     {"event_id": 2, "ig_name": "Web Development"},
+                    {"event_id": 3, "ig_name": "AI"},
                 ],
                 [{"url": "u2", "source": "Example"}],
             ]
@@ -58,6 +60,7 @@ def test_export_groups_events_and_news_by_interest_group(tmp_path, monkeypatch):
 
     groups = {g["name"]: g for g in payload["interest_groups"]}
     assert [e["title"] for e in groups["AI"]["events"]] == ["Both"]
+    assert groups["AI"]["events"][0]["summary"] == "Both & more"
     assert [e["title"] for e in groups["Web Development"]["events"]] == ["Both"]
     assert [n["source"] for n in groups["Web Development"]["news"]] == ["Example"]
     assert (tmp_path / "data.json").exists()

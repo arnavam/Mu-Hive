@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import argparse
+import html
 import json
-from datetime import date, datetime, timezone
+import re
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from psycopg2.extras import RealDictCursor
@@ -13,22 +15,51 @@ from src.config.interest_groups import registry
 from src.db.connection import db_conn
 
 
+TAG_RE = re.compile(r"<[^>]+>")
+ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}")
+
+
 def _json_value(value):
     if isinstance(value, (datetime, date)):
         return value.isoformat()
     return value
 
 
+def _text(value):
+    """Strip scraped HTML and entities so cards show readable text."""
+    if not value:
+        return None
+    text = html.unescape(TAG_RE.sub(" ", str(value)))
+    return re.sub(r"\s+", " ", text).strip() or None
+
+
+def _deadline_and_days_left(row: dict) -> tuple[str | None, int | None]:
+    """Recompute days left at export time so old rows never look upcoming."""
+    raw = _text(row.get("deadline"))
+    if raw:
+        match = ISO_DATE_RE.match(raw)
+        if match:
+            deadline = date.fromisoformat(raw[:10])
+            return deadline.isoformat(), (deadline - date.today()).days
+    stored = row.get("days_left")
+    created = row.get("created_at")
+    if created and stored is not None:
+        deadline = (created + timedelta(days=int(stored))).date()
+        return (raw or deadline.isoformat()), (deadline - date.today()).days
+    return raw, (int(stored) if stored is not None else None)
+
+
 def _clean_event(row: dict, source: str | None) -> dict:
+    deadline, days_left = _deadline_and_days_left(row)
     return {
-        "title": row.get("title"),
-        "summary": row.get("summary"),
+        "title": _text(row.get("title")),
+        "summary": _text(row.get("summary")),
         "url": row.get("apply_link"),
-        "category": row.get("category"),
-        "platform": row.get("platform"),
-        "location": row.get("location"),
-        "deadline": row.get("deadline"),
-        "days_left": row.get("days_left"),
+        "category": _text(row.get("category")),
+        "platform": _text(row.get("platform")),
+        "location": _text(row.get("location")),
+        "deadline": deadline,
+        "days_left": days_left,
         "score": row.get("validity_score"),
         "source": source,
         "published_at": _json_value(row.get("created_at")),
@@ -67,6 +98,15 @@ def export(output: Path) -> dict:
         if row.get("ig"):
             ig_names.add(row["ig"])
         item = _clean_event(row, sources.get(row.get("apply_link")))
+        if item["days_left"] is not None and item["days_left"] < 0:
+            continue
+        created = row.get("created_at")
+        if (
+            item["days_left"] is None
+            and isinstance(created, datetime)
+            and created < datetime.now(timezone.utc) - timedelta(days=30)
+        ):
+            continue  # undated and stale: cannot tell if still open
         for raw_name in ig_names:
             name = lookup.get(str(raw_name).strip().lower())
             if not name:
@@ -76,12 +116,16 @@ def export(output: Path) -> dict:
 
     groups = []
     for ig in registry.all_active():
+        events_for_ig = sorted(
+            by_ig[ig.name]["events"],
+            key=lambda e: (e["days_left"] is None, e["days_left"] or 0),
+        )
         groups.append(
             {
                 "id": ig.id,
                 "name": ig.name,
                 "description": ig.description,
-                "events": by_ig[ig.name]["events"][:12],
+                "events": events_for_ig[:12],
                 "news": by_ig[ig.name]["news"][:12],
             }
         )
