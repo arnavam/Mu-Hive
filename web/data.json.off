@@ -1,0 +1,425 @@
+{
+  "generated_at": "2026-12-12T18:00:00Z",
+  "interest_groups": [
+    {
+      "id": "ai",
+      "name": "AI & Machine Learning",
+      "description": "Build with models, not just prompts — hackathons, research jams and the week's model releases.",
+      "events": [
+        {
+          "title": "HiveMind AI Hackathon",
+          "summary": "48 hours to build an agentic assistant for student communities. Industry mentors, a ₹1L prize pool and fast-track interviews.",
+          "url": "https://devfolio.co/hackathons",
+          "category": "Hackathon",
+          "platform": "Devfolio",
+          "location": "Hybrid · Bengaluru",
+          "deadline": "2027-01-15",
+          "days_left": 34,
+          "score": 9.4
+        },
+        {
+          "title": "Kaggle Playground: Campus Churn",
+          "summary": "A beginner-friendly tabular competition. Predict student retention, compare public notebooks and climb the leaderboard.",
+          "url": "https://www.kaggle.com/competitions",
+          "category": "Competition",
+          "platform": "Kaggle",
+          "location": "Online",
+          "deadline": "2027-01-05",
+          "days_left": 24,
+          "score": 8.6
+        },
+        {
+          "title": "Prompt to Production",
+          "summary": "A hands-on workshop on evaluations, guardrails and cost-aware model routing. Bring a laptop and an API key.",
+          "url": "https://unstop.com/hackathons",
+          "category": "Workshop",
+          "platform": "Unstop",
+          "location": "Online",
+          "deadline": "2026-12-20",
+          "days_left": 8,
+          "score": 8.1
+        }
+      ],
+      "news": [
+        {
+          "title": "OpenAI publishes a practical guide to agent evaluation",
+          "url": "https://openai.com/news/",
+          "source": "OpenAI",
+          "published_at": "2026-12-10T10:00:00Z",
+          "summary": "A new field guide walks through building task suites, grading traces and catching regressions before they reach users."
+        },
+        {
+          "title": "Hugging Face adds on-device model profiles to the Hub",
+          "url": "https://huggingface.co/blog",
+          "source": "Hugging Face",
+          "published_at": "2026-12-08T14:30:00Z",
+          "summary": "Model cards can now declare memory, latency and quantization profiles, making it easier to pick a model that fits the hardware."
+        },
+        {
+          "title": "DeepMind open-sources a lightweight robotics dataset",
+          "url": "https://deepmind.google/discover/blog/",
+          "source": "Google DeepMind",
+          "published_at": "2026-12-05T09:15:00Z",
+          "summary": "The release targets classroom-scale experiments, with annotated manipulation clips and starter notebooks for imitation learning."
+        }
+      ]
+    },
+    {
+      "id": "web",
+      "name": "Web Development",
+      "description": "Modern frontend, backend and the craft of shipping fast, accessible things for the browser.",
+      "events": [
+        {
+          "title": "Ship-It Weekend: Web Edition",
+          "summary": "A 36-hour online build sprint for small teams. Ship anything that makes the web friendlier, then demo it to the community.",
+          "url": "https://devpost.com/hackathons",
+          "category": "Hackathon",
+          "platform": "Devpost",
+          "location": "Online",
+          "deadline": "2026-12-28",
+          "days_left": 16,
+          "score": 8.9
+        },
+        {
+          "title": "Frontend Performance Clinic",
+          "summary": "Bring a slow page and leave with a plan. Core Web Vitals, render-blocking work and practical performance budgets.",
+          "url": "https://github.com/events",
+          "category": "Workshop",
+          "platform": "GitHub",
+          "location": "Online",
+          "deadline": "2027-01-20",
+          "days_left": 39,
+          "score": 7.8
+        },
+        {
+          "title": "Build with the Modern Web",
+          "summary": "A one-day conference on the platform features that finally removed the polyfill. Student tickets include lunch and a workshop pass.",
+          "url": "https://www.eventbrite.com/d/india--kochi/technology/",
+          "category": "Conference",
+          "platform": "Eventbrite",
+          "location": "Kochi",
+          "deadline": "2027-02-14",
+          "days_left": 64,
+          "score": 8.4
+        }
+      ],
+      "news": [
+        {
+          "title": "Baseline 2026: what's now safe to ship without polyfills",
+          "url": "https://web.dev/blog",
+          "source": "web.dev",
+          "published_at": "2026-12-09T11:00:00Z",
+          "summary": "The yearly roundup marks several layout and interaction APIs as broadly available, with clear notes on the long tail."
+        },
+        {
+          "title": "MDN refreshes its accessibility learning path",
+          "url": "https://developer.mozilla.org/en-US/blog/",
+          "source": "MDN",
+          "published_at": "2026-12-06T08:45:00Z",
+          "summary": "The updated path pairs short lessons with screen-reader exercises, covering focus order, landmarks and live regions."
+        },
+        {
+          "title": "State of JS 2026 results are out",
+          "url": "https://stateofjs.com",
+          "source": "State of JS",
+          "published_at": "2026-12-03T16:20:00Z",
+          "summary": "Signals, server components and small frameworks dominate the interest charts, while tooling churn is finally slowing down."
+        }
+      ]
+    },
+    {
+      "id": "cybersecurity",
+      "name": "Cybersecurity",
+      "description": "CTFs, blue-team drills and the vulnerabilities worth reading up on.",
+      "events": [
+        {
+          "title": "NullCon Campus CTF",
+          "summary": "A jeopardy-style capture-the-flag for student teams. Web, crypto, forensics and a beginner ladder with guided hints.",
+          "url": "https://ctftime.org/event/list/upcoming",
+          "category": "Competition",
+          "platform": "CTFtime",
+          "location": "Online",
+          "deadline": "2026-12-18",
+          "days_left": 6,
+          "score": 9.1
+        },
+        {
+          "title": "Blue Team Basics Bootcamp",
+          "summary": "Two evenings of log analysis and incident response tabletop exercises. No prior SOC experience needed.",
+          "url": "https://mlh.io/events",
+          "category": "Workshop",
+          "platform": "MLH",
+          "location": "Online",
+          "deadline": "2027-01-10",
+          "days_left": 29,
+          "score": 8.0
+        },
+        {
+          "title": "Zero-Day Research Fellowship",
+          "summary": "A paid, part-time fellowship for students interested in vulnerability research, with a mentor and a small hardware budget.",
+          "url": "https://unstop.com/hackathons",
+          "category": "Fellowship",
+          "platform": "Unstop",
+          "location": "Online",
+          "deadline": "2027-02-01",
+          "days_left": 51,
+          "score": 8.8
+        }
+      ],
+      "news": [
+        {
+          "title": "OWASP updates its Top 10 for LLM applications",
+          "url": "https://owasp.org/blog",
+          "source": "OWASP",
+          "published_at": "2026-12-11T09:00:00Z",
+          "summary": "The revision adds supply-chain risks and agentic tool misuse, with mitigation notes aimed at teams shipping AI features."
+        },
+        {
+          "title": "A gentle postmortem of a supply-chain near miss",
+          "url": "https://github.blog/security/",
+          "source": "GitHub Security",
+          "published_at": "2026-12-07T13:10:00Z",
+          "summary": "How a compromised maintainer token was caught by an unexpected dependency diff, and the small controls that made it visible."
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "name": "UI/UX Design",
+      "description": "Design systems, product craft and critiques that make interfaces better.",
+      "events": [
+        {
+          "title": "Design Sprint: Campus Edition",
+          "summary": "A one-day Google-style sprint. Map a campus problem, sketch solutions and test a clickable prototype with real students.",
+          "url": "https://www.figma.com/community",
+          "category": "Workshop",
+          "platform": "Figma Community",
+          "location": "Online",
+          "deadline": "2026-12-22",
+          "days_left": 10,
+          "score": 8.3
+        },
+        {
+          "title": "Portfolio Review Night",
+          "summary": "Bring one case study and get 15 minutes with a working product designer. Honest feedback, small groups, no portfolio theatre.",
+          "url": "https://www.eventbrite.com/d/india--kochi/technology/",
+          "category": "Webinar",
+          "platform": "Eventbrite",
+          "location": "Online",
+          "deadline": "2027-01-08",
+          "days_left": 27,
+          "score": 7.6
+        },
+        {
+          "title": "Design for Good Challenge",
+          "summary": "Redesign a public-service journey for low-bandwidth users. Finalists present to a nonprofit panel and get implementation support.",
+          "url": "https://devpost.com/hackathons",
+          "category": "Competition",
+          "platform": "Devpost",
+          "location": "Hybrid · Mumbai",
+          "deadline": "2027-01-25",
+          "days_left": 44,
+          "score": 8.7
+        }
+      ],
+      "news": [
+        {
+          "title": "Figma ships variables in Dev Mode",
+          "url": "https://www.figma.com/blog",
+          "source": "Figma",
+          "published_at": "2026-12-10T15:00:00Z",
+          "summary": "Design tokens now round-trip between design and code more cleanly, with a diff view for theme and mode changes."
+        },
+        {
+          "title": "The most common onboarding mistakes of 2026",
+          "url": "https://www.nngroup.com/articles",
+          "source": "Nielsen Norman Group",
+          "published_at": "2026-12-04T10:30:00Z",
+          "summary": "A research roundup on empty states, premature permission prompts and the quiet friction that makes first sessions feel heavier."
+        },
+        {
+          "title": "A field guide to accessible focus states",
+          "url": "https://www.smashingmagazine.com",
+          "source": "Smashing Magazine",
+          "published_at": "2026-12-02T07:50:00Z",
+          "summary": "Practical patterns for focus rings that survive dark themes, sticky headers and custom components without losing contrast."
+        }
+      ]
+    },
+    {
+      "id": "blockchain",
+      "name": "Blockchain & Web3",
+      "description": "Protocols, dApps and the builders rethinking how ownership works.",
+      "events": [
+        {
+          "title": "ChainCampus Buildathon",
+          "summary": "Ship a small dApp with a real user story. Tracks for payments, identity and public goods, plus a gas-optimisation prize.",
+          "url": "https://devfolio.co/hackathons",
+          "category": "Hackathon",
+          "platform": "Devfolio",
+          "location": "Online",
+          "deadline": "2027-01-30",
+          "days_left": 49,
+          "score": 8.5
+        },
+        {
+          "title": "Smart Contract Security 101",
+          "summary": "A guided tour of reentrancy, access control and oracle failures using deliberately broken contracts on a testnet.",
+          "url": "https://unstop.com/hackathons",
+          "category": "Workshop",
+          "platform": "Unstop",
+          "location": "Online",
+          "deadline": "2026-12-31",
+          "days_left": 19,
+          "score": 7.9
+        },
+        {
+          "title": "Open Protocol Grants",
+          "summary": "Funding for student-led tooling, documentation and research that makes open protocols easier to use. Rolling review.",
+          "url": "https://github.com/events",
+          "category": "Fellowship",
+          "platform": "GitHub",
+          "location": "Remote",
+          "deadline": "2027-03-01",
+          "days_left": 79,
+          "score": 8.2
+        }
+      ],
+      "news": [
+        {
+          "title": "Ethereum Foundation shares 2027 grant priorities",
+          "url": "https://blog.ethereum.org",
+          "source": "Ethereum Foundation",
+          "published_at": "2026-12-09T12:00:00Z",
+          "summary": "The next grant cycle leans toward developer experience, privacy tooling and education, with a simpler application form."
+        },
+        {
+          "title": "A readable intro to account abstraction",
+          "url": "https://ethereum.org/en/developers/docs/",
+          "source": "ethereum.org",
+          "published_at": "2026-12-05T18:40:00Z",
+          "summary": "The explainer walks through smart accounts, paymasters and recovery, using examples that don't assume a protocol background."
+        }
+      ]
+    },
+    {
+      "id": "iot",
+      "name": "IoT & Hardware",
+      "description": "Sensors, embedded systems and making physical things talk.",
+      "events": [
+        {
+          "title": "TinyML on a Breadboard",
+          "summary": "Train a tiny gesture model and deploy it to a microcontroller in an afternoon. Kits provided; no soldering required.",
+          "url": "https://www.tinyml.org/events",
+          "category": "Workshop",
+          "platform": "TinyML Foundation",
+          "location": "Kochi",
+          "deadline": "2026-12-15",
+          "days_left": 3,
+          "score": 8.4
+        },
+        {
+          "title": "Sensor-to-Cloud Challenge",
+          "summary": "Build an end-to-end telemetry pipeline with a real sensor, an edge gateway and a dashboard that tells a story.",
+          "url": "https://www.hackerearth.com/challenges/",
+          "category": "Competition",
+          "platform": "HackerEarth",
+          "location": "Online",
+          "deadline": "2027-02-20",
+          "days_left": 70,
+          "score": 8.1
+        },
+        {
+          "title": "Hardware Hack Night",
+          "summary": "One evening, one weird hardware prompt. Teams of three get a parts box and just enough time to make something blink.",
+          "url": "https://mlh.io/events",
+          "category": "Hackathon",
+          "platform": "MLH",
+          "location": "Hybrid · Chennai",
+          "deadline": "2027-01-18",
+          "days_left": 37,
+          "score": 8.6
+        }
+      ],
+      "news": [
+        {
+          "title": "Arduino announces a low-power board for classrooms",
+          "url": "https://blog.arduino.cc",
+          "source": "Arduino",
+          "published_at": "2026-12-08T09:20:00Z",
+          "summary": "The new board targets battery-powered projects with a friendlier connector layout and a curriculum pack for teachers."
+        },
+        {
+          "title": "TinyML Foundation releases a free model zoo",
+          "url": "https://www.tinyml.org/news",
+          "source": "TinyML Foundation",
+          "published_at": "2026-12-04T11:45:00Z",
+          "summary": "Dozens of small, ready-to-run models arrive with memory benchmarks and notes on which microcontrollers actually keep up."
+        }
+      ]
+    },
+    {
+      "id": "open-source",
+      "name": "Open Source",
+      "description": "Good first issues, maintainer stories and programs that pay it forward.",
+      "events": [
+        {
+          "title": "First PR Fest",
+          "summary": "A guided contribution sprint for first-time contributors. Maintainers triage issues live and pair up on fixes.",
+          "url": "https://github.com/events",
+          "category": "Program",
+          "platform": "GitHub",
+          "location": "Online",
+          "deadline": "2027-01-12",
+          "days_left": 31,
+          "score": 8.9
+        },
+        {
+          "title": "Docs Sprint: Improve the Ecosystem",
+          "summary": "Spend a weekend making documentation kinder. Tasks range from quickstart fixes to rewriting a confusing tutorial.",
+          "url": "https://opensource.guide",
+          "category": "Workshop",
+          "platform": "Open Source Guides",
+          "location": "Online",
+          "deadline": "2026-12-26",
+          "days_left": 14,
+          "score": 7.7
+        },
+        {
+          "title": "Maintainer AMA: Scaling Review",
+          "summary": "Three maintainers talk about review queues, burnout and the processes that kept their projects welcoming as they grew.",
+          "url": "https://github.com/events",
+          "category": "Webinar",
+          "platform": "GitHub",
+          "location": "Online",
+          "deadline": "2027-01-22",
+          "days_left": 41,
+          "score": 7.5
+        }
+      ],
+      "news": [
+        {
+          "title": "GitHub expands its maintainer fund for student projects",
+          "url": "https://github.blog",
+          "source": "GitHub",
+          "published_at": "2026-12-10T08:00:00Z",
+          "summary": "Small grants now cover project infrastructure and community events, with a lighter application aimed at first-time maintainers."
+        },
+        {
+          "title": "How to write a good first issue",
+          "url": "https://opensource.guide",
+          "source": "Open Source Guides",
+          "published_at": "2026-12-06T14:00:00Z",
+          "summary": "A short, practical checklist for scoping an issue so a newcomer can finish it in one sitting — and want to come back."
+        },
+        {
+          "title": "Apache Software Foundation outlines 2027 community goals",
+          "url": "https://news.apache.org",
+          "source": "Apache Software Foundation",
+          "published_at": "2026-12-02T12:30:00Z",
+          "summary": "The foundation plans more mentorship cohorts and regional meetups, with a renewed focus on contributor retention."
+        }
+      ]
+    }
+  ]
+}
